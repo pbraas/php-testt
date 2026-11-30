@@ -35,11 +35,11 @@
         mapHeight: 'auto',
         profileHeight: 'auto',
         messages: {
-            noSource: 'No GPX route configured for this viewer.',
-            loadFailed: 'Could not download the GPX route.',
-            invalidRoute: 'This file is not a valid GPX route.',
-            noPoints: 'This GPX file does not contain any route points.',
-            renderFailed: 'Something went wrong while drawing the route.',
+            noSource: 'Er is geen GPX-route ingesteld voor deze viewer.',
+            loadFailed: 'De route kan niet worden gedownload, waarschijnlijk omdat je niet bent ingelogd.',
+            invalidRoute: 'Dit bestand is geen geldige GPX-route.',
+            noPoints: 'Dit GPX-bestand bevat geen routepunten.',
+            renderFailed: 'Er is iets misgegaan bij het weergeven van de route.',
         },
     };
 
