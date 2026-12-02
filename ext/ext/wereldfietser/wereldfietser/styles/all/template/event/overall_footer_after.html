@@ -1,0 +1,38 @@
+{% if S_WERELDFIETSER_READONLY %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	if (!document.getElementById('wereldfietser-readonly-notice')) {
+		var notice = document.createElement('div');
+		notice.id = 'wereldfietser-readonly-notice';
+		notice.className = 'alert alert-danger';
+		notice.setAttribute('role', 'alert');
+		notice.textContent = '{{ lang("WERELDFIETSER_MANAGE_ON_WEBSITE")|e("js") }}';
+
+		var targetForm = document.querySelector('form#ucp');
+		var cpMain = document.getElementById('cp-main');
+		if (targetForm && targetForm.parentNode) {
+			targetForm.parentNode.insertBefore(notice, targetForm);
+		} else if (cpMain) {
+			cpMain.insertBefore(notice, cpMain.firstChild);
+		}
+	}
+
+	var forms = document.querySelectorAll('form[action*="i=ucp_profile"][action*="mode=reg_details"], form#ucp, form#register');
+	if (!forms.length) {
+		return;
+	}
+
+	forms.forEach(function (form) {
+		form.querySelectorAll('input:not([type="hidden"]), textarea, select, button').forEach(function (el) {
+			el.disabled = true;
+			if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+				el.readOnly = true;
+			}
+		});
+		form.querySelectorAll('input[type="submit"], button[type="submit"]').forEach(function (el) {
+			el.style.display = 'none';
+		});
+	});
+});
+</script>
+{% endif %}
