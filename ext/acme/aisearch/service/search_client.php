@@ -158,7 +158,7 @@ foreach ($decoded['results'] as $item)
 $rows[] = [
 'TITLE' => isset($item['title']) ? (string) $item['title'] : '',
 'SNIPPET' => isset($item['snippet']) ? (string) $item['snippet'] : '',
-'URL' => isset($item['url']) ? (string) $item['url'] : '',
+'URL' => isset($item['url']) ? $this->localize_url((string) $item['url']) : '',
 'SCORE' => isset($item['score']) ? (float) $item['score'] : 0.0,
 ];
 }
@@ -204,6 +204,37 @@ return [
 'status_code' => $status_code,
 'message' => $version !== '' ? $status_text . ' (v' . $version . ')' : $status_text,
 ];
+}
+
+/**
+ * Re-base an indexed post URL onto the board URL this request is served from,
+ * so links keep working when host/port differ from those at indexing time.
+ */
+protected function localize_url($url)
+{
+if ($url === '')
+{
+return $url;
+}
+$parts = parse_url($url);
+if ($parts === false || !isset($parts['path']))
+{
+return $url;
+}
+$path = $parts['path'];
+$script_path = rtrim((string) $this->config['script_path'], '/');
+if ($script_path !== '' && strpos($path, $script_path . '/') === 0)
+{
+$path = substr($path, strlen($script_path));
+}
+if ($path === '' || $path[0] !== '/')
+{
+$path = '/' . $path;
+}
+return generate_board_url()
+. $path
+. (isset($parts['query']) ? '?' . $parts['query'] : '')
+. (isset($parts['fragment']) ? '#' . $parts['fragment'] : '');
 }
 
 protected function generate_trace_id()

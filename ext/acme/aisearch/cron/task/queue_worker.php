@@ -381,22 +381,14 @@ class queue_worker extends \phpbb\cron\task\base
 	}
 
 	/**
-	 * Build an absolute URL to a specific post.
+	 * Build a board-relative URL to a specific post (no host/port, so the
+	 * index stays valid when the board is served from another address).
 	 */
 	protected function build_post_url($post_id, $topic_id)
 	{
-		$scheme      = rtrim((string) $this->config['server_protocol'], ':/') . '://';
-		$server_name = (string) $this->config['server_name'];
-		$server_port = (int) $this->config['server_port'];
 		$script_path = rtrim((string) $this->config['script_path'], '/');
 
-		$port_suffix = '';
-		if ($server_port && $server_port !== 80 && $server_port !== 443)
-		{
-			$port_suffix = ':' . $server_port;
-		}
-
-		return $scheme . $server_name . $port_suffix . $script_path
+		return $script_path
 			. '/viewtopic.php?p=' . (int) $post_id
 			. '&t=' . (int) $topic_id
 			. '#p' . (int) $post_id;
